@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Define el idioma principal del documento como español -->
+<html lang="es">
+<head>
+  <!-- Codificación UTF-8 para tildes, eñes y emojis -->
+  <meta charset="UTF-8">
+  
+  <!-- Adaptabilidad para pantallas de celular, tablet y escritorio -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Título visible en la pestaña del navegador -->
+  <title>Panel de Control - EV-Movilidad Rescue</title>
+  
+  <!-- RELACIÓN CSS: Sube un nivel (../) para enlazar la hoja de estilos compartida -->
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="body-panel">
+
+  <!-- ENCABEZADO SUPERIOR DEL CENTRO TÉCNICO -->
+  <header class="header-panel">
+    <div>
+      <h1>🛠️ Centro Técnico - EV-Movilidad Rescue</h1>
+      <p class="header-subtitulo">Recepción de Alertas y Auxilio Vial · BYD &amp; FAW Bestune · Cartagena</p>
+    </div>
+
+    <!-- Botones de acción rápida en la cabecera -->
+    <div class="header-acciones">
+      <!-- Recarga manualmente las solicitudes desde api/asistencia.php -->
+      <button type="button" class="btn-accion btn-atender" onclick="cargarSolicitudes()">
+        🔄 Actualizar Alertas
+      </button>
+      <!-- Cierra la sesión actual en PHP y regresa a login.html -->
+      <button type="button" class="btn-accion btn-salir" onclick="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DEL DASHBOARD -->
+  <main class="panel-container">
+
+    <!-- TARJETAS DE RESUMEN (Métricas actualizadas automáticamente por js/panel.js) -->
+    <section class="grid-resumen">
+      <div class="card-resumen borde-rojo">
+        <h3>Alertas Críticas (Alto Voltaje)</h3>
+        <p id="cant-criticas">0</p>
+      </div>
+
+      <div class="card-resumen borde-amarillo">
+        <h3>Solicitudes Pendientes</h3>
+        <p id="cant-pendientes">0</p>
+      </div>
+
+      <div class="card-resumen borde-verde">
+        <h3>Casos Atendidos</h3>
+        <p id="cant-resueltos">0</p>
+      </div>
+    </section>
+
+    <!-- TABLA DE SOLICITUDES DE ASISTENCIA EN TIEMPO REAL -->
+    <section class="card card-panel">
+      <h2 class="panel-titulo-seccion">Solicitudes de Asistencia en Tiempo Real</h2>
+      <p class="texto-muted">Lista de vehículos varados que requieren atención o grúa en Cartagena.</p>
+
+      <!-- Contenedor con scroll horizontal para que la tabla no se rompa en celulares -->
+      <div class="tabla-responsive">
+        <table class="tabla-solicitudes">
+          <thead>
+            <tr>
+              <th>Fecha / Hora</th>
+              <th>Conductor</th>
+              <th>Vehículo</th>
+              <th>Síntoma / Falla</th>
+              <th>Tipo Alerta</th>
+              <th>Ubicación GPS</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <!-- Cuerpo dinámico: js/panel.js inserta aquí cada fila <tr> desde SQLite -->
+          <tbody id="tabla-body">
+            <tr>
+              <td colspan="8" class="tabla-vacia">
+                Cargando solicitudes...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RELACIÓN JS: Sube un nivel (../) para enlazar la lógica exclusiva del panel técnico -->
+  <script src="../js/panel.js"></script>
+</body>
+</html>

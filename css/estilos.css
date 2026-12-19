@@ -1,0 +1,489 @@
+/* ==========================================================================
+   HOJA DE ESTILOS PRINCIPAL (css/estilos.css)
+   Proyecto: EV-Movilidad Rescue
+   Función: Define el diseño visual, colores, adaptabilidad móvil (responsive)
+            y componentes de toda la aplicación:
+            1. Estilos base y módulo del conductor (index.html)
+            2. Módulo de autenticación (login.html)
+            3. Panel del centro técnico (admin/panel.html)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESETEO GLOBAL Y CONFIGURACIÓN BASE
+   -------------------------------------------------------------------------- */
+
+/* Selector universal (*): estandariza el modelo de caja y elimina márgenes/rellenos
+   que los navegadores aplican por defecto */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Estilo general del cuerpo de la página (conductores y login) */
+body {
+  background-color: #f0f4f8; /* Fondo gris azulado suave */
+  color: #1e293b;            /* Texto principal gris oscuro para buena lectura */
+  padding-bottom: 40px;      /* Espacio inferior de respiro al hacer scroll */
+}
+
+/* --------------------------------------------------------------------------
+   2. ENCABEZADO Y NAVEGACIÓN POR PESTAÑAS (index.html)
+   -------------------------------------------------------------------------- */
+
+/* Barra superior institucional */
+.topbar {
+  background-color: #0F2642; /* Azul marino oficial */
+  color: #ffffff;
+  text-align: center;
+  padding: 16px 12px;
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+}
+
+.topbar p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+/* Contenedor horizontal de las pestañas principales */
+.tabs {
+  display: flex;
+  background-color: #16375e;
+}
+
+/* Estilo base de cada botón de pestaña */
+.tab-btn {
+  flex: 1;                   /* Cada pestaña ocupa el mismo ancho */
+  padding: 12px 6px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+/* Estilo de la pestaña seleccionada actualmente */
+.tab-btn.active {
+  color: #ffffff;
+  border-bottom-color: #00b894; /* Línea inferior verde esmeralda */
+}
+
+/* --------------------------------------------------------------------------
+   3. CONTENEDORES, TARJETAS Y FORMULARIOS (Uso general)
+   -------------------------------------------------------------------------- */
+
+/* Contenedor principal centrado con ancho ideal para lectura en móvil */
+.container {
+  max-width: 600px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+/* Control de visibilidad de las secciones por pestaña */
+.tab-content {
+  display: none;             /* Oculta por defecto */
+}
+
+.tab-content.active {
+  display: block;            /* Visible cuando está seleccionada */
+}
+
+/* Tarjeta blanca reutilizable con sombra sutil */
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Etiquetas descriptivas de los campos de formulario */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+/* Campos de entrada (selectores, inputs de texto y áreas de texto) */
+select,
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. BOTONES PRINCIPALES (index.html y login.html)
+   -------------------------------------------------------------------------- */
+
+/* Estilo estructural compartido para botones de ancho completo */
+button.btn-primary,
+button.btn-secondary,
+button.btn-danger {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+/* Botón principal de acción (Verde azulado / Teal) */
+.btn-primary {
+  background-color: #008080;
+  color: #ffffff;
+}
+
+/* Botón secundario (ej. Capturar GPS) */
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #0F2642;
+  margin-bottom: 8px;
+}
+
+/* Botón de emergencia o peligro (Rojo) */
+.btn-danger {
+  background-color: #c0392b;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTES DE DIAGNÓSTICO, ALERTAS Y ESTACIONES (index.html)
+   -------------------------------------------------------------------------- */
+
+/* Recuadro informativo con la ubicación de batería 12V y guaya del modelo */
+.modelo-info {
+  background: #f0f7f7;
+  border-left: 4px solid #008080;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+/* Clase utilitaria para ocultar cualquier elemento dinámicamente desde JS */
+.hidden {
+  display: none;
+}
+
+/* Texto secundario en tono gris */
+.texto-muted {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+/* Caja de alerta Nivel Verde (Autogestión segura) */
+.alerta-verde {
+  background: #e8f8f5;
+  border-left: 5px solid #00b894;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+/* Caja de alerta Nivel Rojo (Peligro Alto Voltaje) */
+.alerta-roja {
+  background: #fdedec;
+  border-left: 5px solid #c0392b;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+/* Tarjeta individual para cada paso de las guías seguras */
+.paso-item {
+  background: #ffffff;
+  border: 1px solid #d1f2eb;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+/* Elemento individual dentro de la lista de estaciones de recarga */
+.estacion-item {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+
+/* Elimina la línea divisoria inferior del último elemento de la lista */
+.estacion-item:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   6. ESTILOS DEL MÓDULO DE AUTENTICACIÓN (login.html)
+   ========================================================================== */
+
+/* Contenedor principal centrado con ancho máximo para formulario */
+.auth-container {
+  max-width: 420px;
+  margin: 36px auto;
+  padding: 0 16px;
+}
+
+/* Barra superior de pestañas (Iniciar Sesión / Crear Cuenta) */
+.auth-tabs {
+  display: flex;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Estilo base de cada botón de pestaña */
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Estilo aplicado a la pestaña seleccionada actualmente */
+.auth-tab.active {
+  color: #0F2642;
+  border-bottom-color: #008080;
+}
+
+/* Caja de alerta para mensajes de error */
+.msg-error {
+  background: #fdedec;
+  color: #c0392b;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* Caja de alerta para mensajes de éxito */
+.msg-ok {
+  background: #e8f8f5;
+  color: #008080;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* Estilo para la tarjeta inferior de cuentas de prueba */
+.auth-demo-info {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+/* ==========================================================================
+   7. ESTILOS DEL PANEL DEL CENTRO TÉCNICO (admin/panel.html)
+   ========================================================================== */
+
+/* Fondo suave para diferenciar la vista administrativa */
+.body-panel {
+  background-color: #f8fafc;
+}
+
+/* Cabecera superior del panel técnico */
+.header-panel {
+  background-color: #0F2642;
+  color: #ffffff;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-panel h1 {
+  font-size: 1.4rem;
+}
+
+.header-subtitulo {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.header-acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Etiquetas (badges) de estado y nivel de alerta */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.badge-rojo {
+  background-color: #fdedec;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+}
+
+.badge-verde {
+  background-color: #e8f8f5;
+  color: #00b894;
+  border: 1px solid #00b894;
+}
+
+.badge-pendiente {
+  background-color: #fef9e7;
+  color: #d4ac0d;
+  border: 1px solid #d4ac0d;
+}
+
+.badge-en-camino {
+  background-color: #ebf5fb;
+  color: #2980b9;
+  border: 1px solid #2980b9;
+}
+
+.badge-resuelto {
+  background-color: #e8f8f5;
+  color: #27ae60;
+  border: 1px solid #27ae60;
+}
+
+/* Contenedor principal ancho para tablas y métricas */
+.panel-container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* Cuadrícula adaptable para las 3 tarjetas de resumen */
+.grid-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card-resumen {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #0F2642;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.card-resumen h3 {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.card-resumen p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0F2642;
+  margin-top: 4px;
+}
+
+/* Colores de acento en el borde izquierdo de cada métrica */
+.borde-rojo { border-left-color: #c0392b; }
+.borde-amarillo { border-left-color: #d4ac0d; }
+.borde-verde { border-left-color: #27ae60; }
+
+.card-panel {
+  padding: 20px;
+}
+
+.panel-titulo-seccion {
+  font-size: 1.15rem;
+  color: #0F2642;
+}
+
+/* Contenedor con desplazamiento horizontal para pantallas pequeñas */
+.tabla-responsive {
+  overflow-x: auto;
+}
+
+/* Tabla de solicitudes de asistencia */
+.tabla-solicitudes {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tabla-solicitudes th,
+.tabla-solicitudes td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-solicitudes th {
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tabla-solicitudes tr:hover {
+  background-color: #f1f5f9;
+}
+
+.tabla-vacia {
+  text-align: center;
+  color: #64748b;
+  padding: 24px;
+}
+
+/* Enlace de coordenadas GPS hacia Google Maps */
+.link-gps {
+  color: #008080;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.texto-cerrado {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+/* Botones de acción compactos del panel */
+.btn-accion {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-atender {
+  background-color: #008080;
+  color: #ffffff;
+}
+
+.btn-cerrar {
+  background-color: #27ae60;
+  color: #ffffff;
+}
+
+.btn-salir {
+  background-color: #c0392b;
+  color: #ffffff;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración de codificación de caracteres y vista adaptable para móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Título que se muestra en la pestaña del navegador -->
+  <title>Iniciar Sesión - EV-Movilidad Rescue</title>
+  
+  <!-- RELACIÓN CSS: Vincula este HTML con la hoja de estilos externa -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Encabezado principal de la aplicación -->
+  <header class="topbar">
+    <h1>⚡ EV-Movilidad Rescue</h1>
+    <p>Acceso seguro · Conductores y Centro Técnico</p>
+  </header>
+
+  <!-- Contenedor principal centrado para el módulo de autenticación -->
+  <main class="auth-container">
+    
+    <!-- Tarjeta blanca que agrupa pestañas y formularios -->
+    <div class="card">
+      
+      <!-- Pestañas para alternar entre Iniciar Sesión y Crear Cuenta -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" onclick="cambiarModo('login', this)">
+          Iniciar Sesión
+        </button>
+        <button type="button" class="auth-tab" onclick="cambiarModo('registro', this)">
+          Crear Cuenta
+        </button>
+      </div>
+
+      <!-- FORMULARIO 1: INICIAR SESIÓN (Visible por defecto) -->
+      <form id="form-login" onsubmit="iniciarSesion(event)">
+        <label for="login-correo">Correo electrónico:</label>
+        <input type="email" id="login-correo" required placeholder="ejemplo@correo.com">
+
+        <label for="login-password">Contraseña:</label>
+        <input type="password" id="login-password" required placeholder="••••••••">
+
+        <button type="submit" class="btn-primary">Ingresar</button>
+      </form>
+
+      <!-- FORMULARIO 2: REGISTRO (Oculto por defecto con la clase 'hidden') -->
+      <form id="form-registro" class="hidden" onsubmit="registrarUsuario(event)">
+        <label for="reg-nombre">Nombre completo:</label>
+        <input type="text" id="reg-nombre" required placeholder="Ej. Carlos Pérez">
+
+        <label for="reg-correo">Correo electrónico:</label>
+        <input type="email" id="reg-correo" required placeholder="ejemplo@correo.com">
+
+        <label for="reg-password">Contraseña (mínimo 6 caracteres):</label>
+        <input type="password" id="reg-password" required minlength="6" placeholder="••••••••">
+
+        <!-- Selector de rol: permite crear cuenta como Conductor o Técnico -->
+        <label for="reg-rol">Tipo de cuenta:</label>
+        <select id="reg-rol" required>
+          <option value="usuario">Conductor (Usuario)</option>
+          <option value="tecnico">Técnico (Centro Técnico)</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Crear Cuenta</button>
+      </form>
+
+      <!-- Contenedor dinámico donde JavaScript mostrará mensajes de éxito o error -->
+      <div id="auth-mensaje"></div>
+    </div>
+
+    <!-- Tarjeta informativa con credenciales de prueba para validación -->
+    <div class="card auth-demo-info">
+      <strong>Cuentas de prueba:</strong><br>
+      • <strong>Conductor:</strong> usuario@evrescue.com / usuario123<br>
+      • <strong>Técnico:</strong> tecnico@evrescue.com / tecnico123
+    </div>
+
+  </main>
+
+  <!-- RELACIÓN JS: Vincula este HTML con el archivo de lógica externa -->
+  <script src="js/scripts.js"></script>
+</body>
+</html>
